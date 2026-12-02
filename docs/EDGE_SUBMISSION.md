@@ -59,13 +59,13 @@ Compress-Archive -Path ab-loop-extension\* -DestinationPath dist\ab-loop-0.2.0.z
 **隐私政策 URL**（GitHub Pages 启用后）
 
 ```
-https://<你的用户名>.github.io/<仓库名>/privacy.html
+https://tianjinyi.github.io/ab-loop/privacy.html
 ```
 
 **支持 URL**
 
 ```
-https://github.com/<你的用户名>/<仓库名>/issues
+https://github.com/tianjinyi/ab-loop/issues
 ```
 
 **商店素材**
