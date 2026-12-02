@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · 回溯</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 48px 20px; background: #0b0d14; color: #dfe4f2;
+    font: 15px/1.85 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: .01em; }
+  .sub { color: #8b93a8; font-size: 13px; margin-bottom: 32px; }
+  h2 { font-size: 16px; margin: 32px 0 10px; color: #c7d2fe; }
+  p, li { color: #b9c0d2; }
+  ul { padding-left: 20px; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  a { color: #7dd3fc; }
+  .box { margin-top: 32px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(255,255,255,.04); }
+</style>
+</head>
+<body>
+<main>
+  <h1>隐私政策</h1>
+  <div class="sub">回溯 · 视频 A-B 循环 · 生效日期：2026-12-02</div>
+
+  <p>本扩展不收集、不上传、不出售任何个人数据。所有数据都保存在你自己的浏览器中。</p>
+
+  <h2>本机保存的内容</h2>
+  <ul>
+    <li>每个视频的 A 点、B 点与循环开关状态，用于下次打开时恢复；</li>
+    <li>扩展设置（是否启用、是否自动对齐、是否记录样本）；</li>
+    <li>可选的「边界修正样本」：仅包含时间戳与置信度（最多 500 条），用于评估自动对齐效果，不含音频、不含视频标题或网址。</li>
+  </ul>
+  <p>以上数据通过 <code>chrome.storage.local</code> 存储在本机，可在扩展弹窗中一键清除；卸载扩展会一并删除。</p>
+
+  <h2>网络与第三方</h2>
+  <ul>
+    <li>扩展自身不发起任何网络请求，不接入统计、广告或崩溃上报服务；</li>
+    <li>MP3 编码库 lamejs 已打包在扩展内，不会从远程加载代码；</li>
+    <li>页面内容由你访问的网站提供，扩展只读取当前页面中 <code>&lt;video&gt;</code> 元素的标题、时长与播放进度。</li>
+  </ul>
+
+  <h2>权限用途</h2>
+  <ul>
+    <li><strong>storage</strong>：保存 A/B 与设置；</li>
+    <li><strong>activeTab / scripting</strong>：仅当你点击「在当前页面启用回溯」时，才向当前标签页注入面板；</li>
+    <li><strong>bilibili.com / youtube.com 域名权限</strong>：自动识别播放器并显示面板。</li>
+  </ul>
+
+  <h2>联系方式</h2>
+  <p>如对本政策有疑问，请通过项目仓库的 Issues 联系维护者。</p>
+
+  <div class="box">本政策如有更新，会同步修改本页面并更新生效日期。</div>
+</main>
+</body>
+</html>
