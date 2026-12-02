@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 272px;
+      background: #14161f;
+      color: #e8eaf2;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 12px;
+      padding: 14px;
+    }
+    header { display: flex; align-items: center; gap: 7px; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, #6ee7b7, #6c7cff);
+      box-shadow: 0 0 8px rgba(108, 124, 255, .6);
+    }
+    strong { font-size: 13px; font-weight: 600; }
+    .ver { margin-left: auto; color: #6f788f; font-size: 10px; }
+    .switch {
+      display: flex; align-items: center; gap: 8px;
+      margin: 12px 0 0; padding: 9px 10px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 8px; cursor: pointer;
+    }
+    .switch input { width: 14px; height: 14px; accent-color: #6c7cff; cursor: pointer; flex: none; }
+    .switch span { line-height: 1.4; }
+    .hint { color: #8b93a8; line-height: 1.65; margin-top: 10px; }
+    kbd {
+      font-family: ui-monospace, Consolas, monospace;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 3px; padding: 0 4px; color: #c7d2fe;
+    }
+    button {
+      width: 100%; margin-top: 10px; height: 28px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 7px; color: #dfe4f2;
+      font-size: 11px; font-family: inherit; cursor: pointer;
+    }
+    button:hover { background: rgba(255, 255, 255, .12); }
+    .status { min-height: 16px; margin-top: 8px; font-size: 10px; color: #6ee7b7; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="dot"></span>
+    <strong>回溯 · A-B 循环</strong>
+    <span class="ver">v0.2</span>
+  </header>
+
+  <label class="switch">
+    <input type="checkbox" id="enabled">
+    <span>在 B 站启用</span>
+  </label>
+
+  <label class="switch">
+    <input type="checkbox" id="collect">
+    <span>记录边界修正样本<br><small style="color:#8b93a8">仅本机时间戳，不含音频</small></span>
+  </label>
+
+  <button id="activate">在当前页面启用回溯</button>
+  <p class="hint" id="siteHint"></p>
+
+  <p class="hint">打开视频页后，播放到目标画面：<br>按 <kbd>[</kbd> 设 A，<kbd>]</kbd> 设 B，<kbd>\</kbd> 开关循环。</p>
+
+  <button id="clearSamples">清除对齐样本 <span id="sampleCount"></span></button>
+  <button id="clear">清除全部区间记忆</button>
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
